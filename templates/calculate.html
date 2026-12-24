@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Crop Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>Crop Profit Calculator</h2>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <div class="form-container wide">
+        <h2>Enter Crop Details</h2>
+
+        {% for message in get_flashed_messages() %}
+        <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+
+            <label>Crop Name</label>
+            <input type="text" name="crop_name" required>
+
+            <label>Production Quantity (Kg)</label>
+            <input type="number" name="quantity" min="0.01" step="0.01" required>
+
+            <label>Selling Price Per Kg (₹)</label>
+            <input type="number" name="selling_price" min="0" step="0.01" required>
+
+            <h3>Expenses</h3>
+
+            <label>Seed Cost</label>
+            <input type="number" name="seed_cost" min="0" step="0.01" value="0">
+
+            <label>Fertilizer Cost</label>
+            <input type="number" name="fertilizer_cost" min="0" step="0.01" value="0">
+
+            <label>Labour Cost</label>
+            <input type="number" name="labour_cost" min="0" step="0.01" value="0">
+
+            <label>Water Cost</label>
+            <input type="number" name="water_cost" min="0" step="0.01" value="0">
+
+            <label>Other Expenses</label>
+            <input type="number" name="other_cost" min="0" step="0.01" value="0">
+
+            <button type="submit">Calculate Profit / Loss</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

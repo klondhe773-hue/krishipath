@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | KrishiPath</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="auth-page login-page">
+
+    <div class="auth-layout">
+
+        <section class="auth-visual">
+            <div class="auth-brand">
+                <span class="brand-icon">🌱</span>
+                <span>KrishiPath</span>
+            </div>
+
+            <div class="auth-visual-content">
+                <span class="auth-tag">SMART FARMING. BETTER FUTURE.</span>
+                <h1>Grow Smarter.<br>Harvest Better.</h1>
+                <p>Manage your crops, track expenses and discover your farm's true profit — all in one place.</p>
+            </div>
+
+            <div class="auth-visual-footer">
+                <span>🌾 Empowering Farmers with Smart Technology</span>
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-form-wrapper">
+
+                <div class="mobile-brand">
+                    🌱 <strong>KrishiPath</strong>
+                </div>
+
+                <div class="auth-heading">
+                    <span class="welcome-label">WELCOME BACK</span>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your details to continue your farming journey.</p>
+                </div>
+
+                {% for message in get_flashed_messages() %}
+                <p class="auth-message">{{ message }}</p>
+                {% endfor %}
+
+                <form method="POST" class="auth-form">
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address"
+                        autocomplete="email" required>
+
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+
+                        <button type="button" class="toggle-password"
+                            onclick="togglePassword('password', this)">Show</button>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Sign In <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">Create Account</a>
+                </div>
+
+                <p class="auth-bottom-text">© 2026 KrishiPath. All rights reserved.</p>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "Hide";
+            } else {
+                input.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

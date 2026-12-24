@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="{{ selected_language }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ t.title }}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>🌱 KrishiPath</h2>
+
+        <div>
+            <a href="/">{{ t.home }}</a>
+            <a href="{{ url_for('login') }}">{{ t.login }}</a>
+            <a href="{{ url_for('register') }}">{{ t.register }}</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="hero-tag">{{ t.tagline }}</span>
+
+            <h1>{{ t.hero_title }}</h1>
+
+            <p>{{ t.hero_desc }}</p>
+
+            <a href="{{ url_for('register') }}" class="btn">
+                {{ t.get_started }}
+            </a>
+
+            <a href="{{ url_for('login') }}" class="hero-login">
+                {{ t.already_registered }}
+            </a>
+
+        </div>
+    </section>
+
+    <section class="welcome">
+
+        <h2>{{ t.welcome }}</h2>
+
+        <p>{{ t.welcome_desc }}</p>
+
+    </section>
+
+    <section class="features">
+
+        <div class="feature">
+
+            <div class="feature-icon">🌾</div>
+
+            <h3>{{ t.crop_management }}</h3>
+
+            <p>{{ t.crop_desc }}</p>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">💰</div>
+
+            <h3>{{ t.profit_loss }}</h3>
+
+            <p>{{ t.profit_desc }}</p>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">📊</div>
+
+            <h3>{{ t.statistics }}</h3>
+
+            <p>{{ t.statistics_desc }}</p>
+
+        </div>
+
+    </section>
+
+    <section class="crop-section">
+
+        <h2>{{ t.explore }}</h2>
+
+        <p>{{ t.explore_desc }}</p>
+
+        <div class="crop-gallery">
+
+            <div class="crop-card">
+
+                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600" alt="{{ t.wheat }}">
+
+                <h3>{{ t.wheat }}</h3>
+
+            </div>
+
+            <div class="crop-card">
+
+                <img src="https://images.unsplash.com/photo-1536630596251-b9fa7e2b4a9c?w=600" alt="{{ t.rice }}">
+
+                <h3>{{ t.rice }}</h3>
+
+            </div>
+
+            <div class="crop-card">
+
+                <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600" alt="{{ t.modern }}">
+
+                <h3>{{ t.modern }}</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="bottom-banner">
+
+        <h2>{{ t.banner_title }}</h2>
+
+        <p>{{ t.banner_desc }}</p>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            {{ t.join }}
+        </a>
+
+    </section>
+
+    <footer>
+
+        <p>{{ t.footer }}</p>
+
+    </footer>
+
+</body>
+
+</html>

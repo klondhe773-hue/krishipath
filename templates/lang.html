@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Language - KrishiPath</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="language-page">
+
+    <div class="language-container">
+
+        <div class="language-content">
+
+            <h1>🌱 KrishiPath</h1>
+
+            <h2>Select Your Language</h2>
+
+            <p>Choose your preferred language to continue</p>
+
+            <form action="{{ url_for('set_language') }}" method="POST">
+
+                <button type="submit" name="language" value="mr" class="language-btn">
+                    मराठी
+                    <span>Marathi</span>
+                </button>
+
+                <button type="submit" name="language" value="hi" class="language-btn">
+                    हिंदी
+                    <span>Hindi</span>
+                </button>
+
+                <button type="submit" name="language" value="en" class="language-btn">
+                    English
+                    <span>English</span>
+                </button>
+
+            </form>
+
+            <p class="language-footer">
+                Smart Crop & Profit Management System
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
